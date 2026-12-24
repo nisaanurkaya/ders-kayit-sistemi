@@ -25,6 +25,7 @@ public:
     virtual ~User() = default;
 
     int getID() const;
+    string getName() const { return name; }
     bool checkAccount(const string& user, const string& pass) const;
 
     virtual string getRole() const = 0;
