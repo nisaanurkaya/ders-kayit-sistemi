@@ -1,14 +1,32 @@
 /*
  * Yazar: Zehra Sodaci
- * Tarih: 24.12.2026
+ * Tarih: 25.12.2026
  * Aciklama: Student sinifi metotlari.
  */
 #include "Student.h"
 #include "Department.h"
 #include "Course.h"
+#include <cstdlib>
 #include <iostream>
 #include <stdexcept>
 using namespace std;
+
+namespace {
+    void ekraniTemizle() {
+#ifdef _WIN32
+        system("cls");
+#else
+        system("clear");
+#endif
+    }
+
+    void ekranTemizleVeBekle() {
+        cout << "\nDevam etmek icin Enter'a basin...";
+        cin.ignore(10000, '\n');
+        cin.get();
+        ekraniTemizle();
+    }
+}
 
 Student::Student(int userID, const string& name,
                  const string& username, const string& password,
@@ -32,6 +50,7 @@ void Student::printProperties() const {
 
 void Student::showMenu(Department& dept) {
     int secim = 0;
+
     do {
         cout << "\n--- Ogrenci Menusu ---\n";
         cout << "1. Dersleri listele\n";
@@ -50,20 +69,51 @@ void Student::showMenu(Department& dept) {
         }
 
         if (secim == 1) {
-            for (Course* c : dept.getCourses()) {
-                if (c != nullptr) {
-                    c->printProperties();
+            ekraniTemizle();
+            const vector<Course*>& dersler = dept.getCourses();
+            if (dersler.empty()) {
+                cout << "Kayitli ders bulunamadi.\n";
+            } else {
+                for (Course* c : dersler) {
+                    if (c != nullptr) {
+                        c->printProperties();
+                        cout << "-----------------\n";
+                    }
                 }
             }
+            ekranTemizleVeBekle();
         } else if (secim == 2) {
             int courseID = 0;
             cout << "Ders ID: ";
             cin >> courseID;
-            dept.enroll(this, courseID);
+
+            if (cin.fail()) {
+                cin.clear();
+                cin.ignore(10000, '\n');
+                cout << "Gecersiz Ders ID.\n";
+                continue;
+            }
+
+            try {
+                if (dept.enroll(this, courseID)) {
+                    cout << "Derse kayit basarili.\n";
+                }
+            } catch (const exception& e) {
+                cout << "Islem basarisiz: " << e.what() << endl;
+            }
+            ekranTemizleVeBekle();
         } else if (secim == 3) {
             int courseID = 0;
             cout << "Ders ID: ";
             cin >> courseID;
+
+            if (cin.fail()) {
+                cin.clear();
+                cin.ignore(10000, '\n');
+                cout << "Gecersiz Ders ID.\n";
+                continue;
+            }
+
             Course* c = dept.findCourse(courseID);
             if (c != nullptr) {
                 try {
@@ -73,12 +123,25 @@ void Student::showMenu(Department& dept) {
                     cout << "Islem basarisiz: " << e.what() << endl;
                 }
             }
+            ekranTemizleVeBekle();
         } else if (secim == 4) {
+            ekraniTemizle();
+            cout << "\n--- Derslerim ve Notlarim ---\n";
+            bool kayitVar = false;
             for (Course* c : dept.getCourses()) {
                 if (c != nullptr) {
-                    c->printGradeList();
+                    c->printStudentGrades(userID);
+                    kayitVar = true;
                 }
             }
+            if (!kayitVar) {
+                cout << "Kayitli ders bulunamadi.\n";
+            }
+            ekranTemizleVeBekle();
+        } else if (secim == 5) {
+            cout << "Oturum kapatiliyor.\n";
+        } else {
+            cout << "Gecersiz secim.\n";
         }
     } while (secim != 5);
 }

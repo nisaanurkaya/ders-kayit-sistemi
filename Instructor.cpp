@@ -1,14 +1,32 @@
 /*
  * Yazar: Zehra Sodaci
- * Tarih: 24.12.2026
+ * Tarih: 25.12.2026
  * Aciklama: Instructor sinifi metotlari.
  */
 #include "Instructor.h"
 #include "Department.h"
 #include "Course.h"
+#include <cstdlib>
 #include <iostream>
 #include <stdexcept>
 using namespace std;
+
+namespace {
+    void ekraniTemizle() {
+#ifdef _WIN32
+        system("cls");
+#else
+        system("clear");
+#endif
+    }
+
+    void ekranTemizleVeBekle() {
+        cout << "\nDevam etmek icin Enter'a basin...";
+        cin.ignore(10000, '\n');
+        cin.get();
+        ekraniTemizle();
+    }
+}
 
 Instructor::Instructor(int userID, const string& name,
                        const string& username, const string& password,
@@ -32,10 +50,11 @@ void Instructor::printProperties() const {
 
 void Instructor::showMenu(Department& dept) {
     int secim = 0;
+
     do {
         cout << "\n--- Ogretim Elemani Menusu ---\n";
         cout << "1. Dersleri listele\n";
-        cout << "2. Not girisi baslat\n";
+        cout << "2. Not girisini baslat\n";
         cout << "3. Not gir\n";
         cout << "4. Notlari kesinlestir\n";
         cout << "5. Not listesini goster\n";
@@ -51,11 +70,19 @@ void Instructor::showMenu(Department& dept) {
         }
 
         if (secim == 1) {
-            for (Course* c : dept.getCourses()) {
-                if (c != nullptr) {
-                    c->printProperties();
+            ekraniTemizle();
+            const vector<Course*>& dersler = dept.getCourses();
+            if (dersler.empty()) {
+                cout << "Kayitli ders bulunamadi.\n";
+            } else {
+                for (Course* c : dersler) {
+                    if (c != nullptr) {
+                        c->printProperties();
+                        cout << "-----------------\n";
+                    }
                 }
             }
+            ekranTemizleVeBekle();
         } else if (secim == 2) {
             int courseID = 0;
             cout << "Ders ID: ";
@@ -65,26 +92,48 @@ void Instructor::showMenu(Department& dept) {
                 try {
                     c->startGrading();
                     cout << "Not girisi baslatildi.\n";
+                    ekranTemizleVeBekle();
                 } catch (const exception& e) {
                     cout << "Islem basarisiz: " << e.what() << endl;
                 }
             }
         } else if (secim == 3) {
-            int courseID = 0, studentID = 0, index = 0;
+            int courseID = 0, studentID = 0, sira = 0;
             double score = 0.0;
             cout << "Ders ID: ";
             cin >> courseID;
             Course* c = dept.findCourse(courseID);
             if (c != nullptr) {
-                cout << "Ogrenci ID: ";
+                size_t adet = c->getAssessmentCount();
+                if (adet == 0) {
+                    cout << "Bu ders icin tanimli notlandirma bulunmamaktadir.\n";
+                    ekranTemizleVeBekle();
+                    continue;
+                }
+
+                cout << "\nDersin notlandirma kalemleri:\n";
+                for (size_t i = 0; i < adet; ++i) {
+                    cout << "  " << (i + 1) << " - " << c->getAssessmentName(i) << "\n";
+                }
+
+                cout << "\nOgrenci ID: ";
                 cin >> studentID;
-                cout << "Degerlendirme sirasi (0 tabanli): ";
-                cin >> index;
+                cout << "Notlandirma secimi (1-" << adet << "): ";
+                cin >> sira;
                 cout << "Not: ";
                 cin >> score;
+
+                if (cin.fail() || sira < 1 || static_cast<size_t>(sira) > adet) {
+                    cin.clear();
+                    cin.ignore(10000, '\n');
+                    cout << "Gecersiz deger veya sira secimi.\n";
+                    continue;
+                }
+
                 try {
-                    c->enterScore(studentID, index, score);
-                    cout << "Not kaydedildi.\n";
+                    c->enterScore(studentID, sira - 1, score);
+                    cout << "Notlar basariyla girildi.\n";
+                    ekranTemizleVeBekle();
                 } catch (const exception& e) {
                     cout << "Islem basarisiz: " << e.what() << endl;
                 }
@@ -98,6 +147,7 @@ void Instructor::showMenu(Department& dept) {
                 try {
                     c->finalizeGrades();
                     cout << "Notlar kesinlestirildi.\n";
+                    ekranTemizleVeBekle();
                 } catch (const exception& e) {
                     cout << "Islem basarisiz: " << e.what() << endl;
                 }
@@ -109,7 +159,12 @@ void Instructor::showMenu(Department& dept) {
             Course* c = dept.findCourse(courseID);
             if (c != nullptr) {
                 c->printGradeList();
+                ekranTemizleVeBekle();
             }
+        } else if (secim == 6) {
+            cout << "Oturum kapatiliyor.\n";
+        } else {
+            cout << "Gecersiz secim.\n";
         }
     } while (secim != 6);
 }
