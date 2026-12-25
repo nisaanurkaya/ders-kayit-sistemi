@@ -33,6 +33,7 @@ class Course {
         std::vector<Enrollment> enrollments;
         GradingPolicy* policy;
 
+
     public:
         Course(int courseID, std::string name, int credits, int capacity, Instructor* instructor);
 
@@ -54,6 +55,7 @@ class Course {
         void finalizeGrades();
         void printGradeList() const;
         void printProperties() const;
+        bool hasStudent(int studentID) const;
 };
 
 #endif // COURSE_H
