@@ -1,7 +1,7 @@
 /*
- * Yazar: Zehra Sodaci
- * Tarih: 25.12.2026
- * Aciklama: Student sinifi metotlari.
+- Yazar: Zehra Sodaci
+- Tarih: 25.12.2026
+- Aciklama: Student sinifi metotlari.
  */
 #include "Student.h"
 #include "Department.h"
@@ -72,7 +72,7 @@ void Student::showMenu(Department& dept) {
             ekraniTemizle();
             const vector<Course*>& dersler = dept.getCourses();
             if (dersler.empty()) {
-                cout << "Kayitli ders bulunamadi.\n";
+                cout << "Tanimli ders bulunamadi.\n";
             } else {
                 for (Course* c : dersler) {
                     if (c != nullptr) {
@@ -129,8 +129,7 @@ void Student::showMenu(Department& dept) {
             cout << "\n--- Derslerim ve Notlarim ---\n";
             bool kayitVar = false;
             for (Course* c : dept.getCourses()) {
-                if (c != nullptr) {
-                    c->printStudentGrades(userID);
+                if (c != nullptr && c->printStudentGrades(userID)) {
                     kayitVar = true;
                 }
             }

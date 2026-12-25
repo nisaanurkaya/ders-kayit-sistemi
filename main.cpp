@@ -81,7 +81,7 @@ int main() {
 
     Assessment* c3Lab = new Homework("Lab", 25.0, 10.0);
     Assessment* c3Vize = new Exam("Vize", 30.0, 0.0);
-    Assessment* c3Final = new Exam("Final", 45.0, 35.0);
+    Assessment* c3Final = new Exam("Final", 45.0, 40.0);
     c3->addAssessment(c3Lab);
     c3->addAssessment(c3Vize);
     c3->addAssessment(c3Final);
@@ -91,7 +91,7 @@ int main() {
 
     Assessment* c4Sunum = new Homework("Sunum", 20.0, 10.0);
     Assessment* c4Rapor = new Project("Rapor", 30.0, 5.0);
-    Assessment* c4Sinav = new Exam("Final", 50.0, 50.0);
+    Assessment* c4Sinav = new Exam("Final", 50.0, 40.0);
     c4->addAssessment(c4Sunum);
     c4->addAssessment(c4Rapor);
     c4->addAssessment(c4Sinav);
