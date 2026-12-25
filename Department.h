@@ -1,3 +1,8 @@
+/*
+- Yazar: Zehra Sodaci
+- Tarih: 24.12.2026
+- Aciklama: Department sinifi ve tanimlari.
+ */
 #ifndef DEPARTMENT_H
 #define DEPARTMENT_H
 
