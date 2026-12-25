@@ -56,7 +56,9 @@ class Course {
         void printGradeList() const;
         void printProperties() const;
         bool hasStudent(int studentID) const;
+        void printStudentGrades(int studentID) const;
+        std::size_t getAssessmentCount() const;
+        std::string getAssessmentName(std::size_t index) const;
 };
 
 #endif // COURSE_H
-

@@ -234,9 +234,39 @@ void Course::printProperties() const {
         durum = "Finalized";
     }
 
-    std::cout << "Ders ID: " << courseID << std::endl;
+    std::cout << "\nDers ID: " << courseID << std::endl;
     std::cout << "Ders Adi: " << name << std::endl;
     std::cout << "Kredi: " << credits << std::endl;
     std::cout << "Kapasite: " << enrollments.size() << "/" << capacity << std::endl;
     std::cout << "Durum: " << durum << std::endl;
+}
+
+void Course::printStudentGrades(int studentID) const {
+    for (std::size_t i = 0; i < enrollments.size(); ++i) {
+        Student* ogr = enrollments[i].getStudent();
+        if (ogr != nullptr && ogr->getID() == studentID) {
+            std::cout << courseID << " - " << name << " | ";
+
+            const std::vector<double>& notlar = enrollments[i].getScores();
+            for (std::size_t j = 0; j < assessments.size(); ++j) {
+                double notDegeri = (j < notlar.size()) ? notlar[j] : 0.0;
+                std::cout << assessments[j]->getName() << ": " << notDegeri << " | ";
+            }
+
+            std::cout << std::fixed << std::setprecision(2)
+                      << "Ortalama: " << enrollments[i].getAverage()
+                      << " | Harf: " << enrollments[i].getLetterGrade() << std::endl;
+            return;
+        }
+    }
+}
+std::size_t Course::getAssessmentCount() const {
+    return assessments.size();
+}
+
+std::string Course::getAssessmentName(std::size_t index) const {
+    if (index >= assessments.size() || assessments[index] == nullptr) {
+        return "";
+    }
+    return assessments[index]->getName();
 }
