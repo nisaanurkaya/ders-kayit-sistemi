@@ -1,5 +1,5 @@
 // Yazan: Esila Ezgisu Bektas
-// Tarih: 24.12.2026
+// Tarih: 25.12.2026
 // Course sinifinin fonksiyonlari
 
 #include "Course.h"
@@ -18,6 +18,13 @@ Course::Course(int courseID, std::string name, int credits, int capacity, Instru
       status(CourseStatus::Open), instructor(instructor), policy(nullptr) {
 }
 
+Course::~Course() {
+    assessments.clear();
+    enrollments.clear();
+    policy = nullptr;
+    instructor = nullptr;
+}
+
 int Course::getID() const {
     return courseID;
 }
@@ -34,6 +41,14 @@ CourseStatus Course::getStatus() const {
     return status;
 }
 
+Instructor* Course::getInstructor() const {
+    return instructor;
+}
+
+bool Course::isTaughtBy(const Instructor* inst) const {
+    return instructor != nullptr && inst != nullptr && instructor->getID() == inst->getID();
+}
+
 // derse degerlendirme ekleme (agirlik toplami 100u gecmemeli)
 void Course::addAssessment(Assessment* a) {
     if (status != CourseStatus::Open) {
@@ -44,7 +59,7 @@ void Course::addAssessment(Assessment* a) {
     }
 
     double toplam = 0.0;
-    for (int i = 0; i < assessments.size(); i++) {
+    for (std::size_t i = 0; i < assessments.size(); i++) {
         toplam = toplam + assessments[i]->getWeight();
     }
 
@@ -54,6 +69,7 @@ void Course::addAssessment(Assessment* a) {
 
     assessments.push_back(a);
 }
+
 bool Course::hasStudent(int studentID) const {
     for (const Enrollment& e : enrollments) {
         if (e.getStudent() != nullptr && e.getStudent()->getID() == studentID) {
@@ -62,7 +78,6 @@ bool Course::hasStudent(int studentID) const {
     }
     return false;
 }
-
 
 // notlandirma politikasi degistirme
 void Course::setPolicy(GradingPolicy* p) {
@@ -83,12 +98,12 @@ void Course::enroll(Student* s) {
     if (s == nullptr) {
         throw std::invalid_argument("Gecersiz ogrenci.");
     }
-    if (enrollments.size() >= capacity) {
+    if (enrollments.size() >= static_cast<std::size_t>(capacity)) {
         throw std::runtime_error("Dersin kapasitesi dolu.");
     }
 
     // ayni ogrenci var mi diye bakiyoruz
-    for (int i = 0; i < enrollments.size(); i++) {
+    for (std::size_t i = 0; i < enrollments.size(); i++) {
         if (enrollments[i].getStudent()->getID() == s->getID()) {
             throw std::runtime_error("Bu ogrenci zaten kayitli.");
         }
@@ -104,7 +119,7 @@ void Course::drop(int studentID) {
         throw std::runtime_error("Ders birakmak icin dersin Open olmasi lazim.");
     }
 
-    for (int i = 0; i < enrollments.size(); i++) {
+    for (std::size_t i = 0; i < enrollments.size(); i++) {
         if (enrollments[i].getStudent()->getID() == studentID) {
             enrollments.erase(enrollments.begin() + i);
             return;
@@ -121,7 +136,7 @@ void Course::startGrading() {
     }
 
     double toplam = 0.0;
-    for (int i = 0; i < assessments.size(); i++) {
+    for (std::size_t i = 0; i < assessments.size(); i++) {
         toplam = toplam + assessments[i]->getWeight();
     }
 
@@ -140,14 +155,14 @@ void Course::enterScore(int studentID, int index, double score) {
     if (status != CourseStatus::Grading) {
         throw std::runtime_error("Not sadece Grading durumundayken girilebilir.");
     }
-    if (index < 0 || index >= assessments.size()) {
+    if (index < 0 || static_cast<std::size_t>(index) >= assessments.size()) {
         throw std::out_of_range("Gecersiz degerlendirme sirasi.");
     }
 
     // not gecerli mi diye kontrol
     assessments[index]->validateScore(score);
 
-    for (int i = 0; i < enrollments.size(); i++) {
+    for (std::size_t i = 0; i < enrollments.size(); i++) {
         if (enrollments[i].getStudent()->getID() == studentID) {
             enrollments[i].setScore(index, score);
             return;
@@ -166,13 +181,13 @@ void Course::finalizeGrades() {
         throw std::runtime_error("Notlandirma politikasi yok.");
     }
 
-    for (int i = 0; i < enrollments.size(); i++) {
+    for (std::size_t i = 0; i < enrollments.size(); i++) {
         double ort = enrollments[i].calculateAverage(assessments);
 
         // barajdan kalan var mi kontrolu
         bool gecti = true;
         std::vector<double> notlar = enrollments[i].getScores();
-        for (int j = 0; j < assessments.size(); j++) {
+        for (std::size_t j = 0; j < assessments.size(); j++) {
             double notDegeri = 0.0;
             if (j < notlar.size()) {
                 notDegeri = notlar[j];
@@ -202,18 +217,18 @@ void Course::printGradeList() const {
 
     std::cout << courseID << " " << name << " (" << durum << ")" << std::endl;
     std::cout << "No\tAd Soyad\t";
-    for (int i = 0; i < assessments.size(); i++) {
+    for (std::size_t i = 0; i < assessments.size(); i++) {
         std::cout << assessments[i]->getName() << "\t";
     }
     std::cout << "Ortalama\tHarf" << std::endl;
 
     std::cout << std::fixed << std::setprecision(2);
-    for (int i = 0; i < enrollments.size(); i++) {
+    for (std::size_t i = 0; i < enrollments.size(); i++) {
         Student* ogr = enrollments[i].getStudent();
         std::cout << ogr->getID() << "\t" << ogr->getName() << "\t";
 
         std::vector<double> notlar = enrollments[i].getScores();
-        for (int j = 0; j < assessments.size(); j++) {
+        for (std::size_t j = 0; j < assessments.size(); j++) {
             double notDegeri = 0.0;
             if (j < notlar.size()) {
                 notDegeri = notlar[j];
@@ -241,7 +256,7 @@ void Course::printProperties() const {
     std::cout << "Durum: " << durum << std::endl;
 }
 
-void Course::printStudentGrades(int studentID) const {
+bool Course::printStudentGrades(int studentID) const {
     for (std::size_t i = 0; i < enrollments.size(); ++i) {
         Student* ogr = enrollments[i].getStudent();
         if (ogr != nullptr && ogr->getID() == studentID) {
@@ -256,10 +271,12 @@ void Course::printStudentGrades(int studentID) const {
             std::cout << std::fixed << std::setprecision(2)
                       << "Ortalama: " << enrollments[i].getAverage()
                       << " | Harf: " << enrollments[i].getLetterGrade() << std::endl;
-            return;
+            return true;
         }
     }
+    return false;
 }
+
 std::size_t Course::getAssessmentCount() const {
     return assessments.size();
 }
