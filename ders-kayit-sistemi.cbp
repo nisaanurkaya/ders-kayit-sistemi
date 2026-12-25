@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<CodeBlocks_project_file>
+	<FileVersion major="1" minor="6" />
+	<Project>
+		<Option title="ders-kayit-sistemi" />
+		<Option pch_mode="2" />
+		<Option compiler="gcc" />
+		<Build>
+			<Target title="Debug">
+				<Option output="bin/Debug/ders-kayit-sistemi" prefix_auto="1" extension_auto="1" />
+				<Option object_output="obj/Debug/" />
+				<Option type="1" />
+				<Option compiler="gcc" />
+				<Compiler>
+					<Add option="-g" />
+				</Compiler>
+			</Target>
+			<Target title="Release">
+				<Option output="bin/Release/ders-kayit-sistemi" prefix_auto="1" extension_auto="1" />
+				<Option object_output="obj/Release/" />
+				<Option type="1" />
+				<Option compiler="gcc" />
+				<Compiler>
+					<Add option="-O2" />
+				</Compiler>
+				<Linker>
+					<Add option="-s" />
+				</Linker>
+			</Target>
+		</Build>
+		<Compiler>
+			<Add option="-Wall" />
+			<Add option="-fexceptions" />
+		</Compiler>
+		<Unit filename=".gitignore" />
+		<Unit filename="Assessment.cpp" />
+		<Unit filename="Assessment.h" />
+		<Unit filename="Course.cpp" />
+		<Unit filename="Course.h" />
+		<Unit filename="Department.cpp" />
+		<Unit filename="Department.h" />
+		<Unit filename="Enrollment.cpp" />
+		<Unit filename="Enrollment.h" />
+		<Unit filename="Exam.cpp" />
+		<Unit filename="Exam.h" />
+		<Unit filename="GradingPolicy.h" />
+		<Unit filename="Homework.cpp" />
+		<Unit filename="Homework.h" />
+		<Unit filename="Instructor.cpp" />
+		<Unit filename="Instructor.h" />
+		<Unit filename="LetterGrading.cpp" />
+		<Unit filename="LetterGrading.h" />
+		<Unit filename="Menu.cpp" />
+		<Unit filename="Menu.h" />
+		<Unit filename="PassFailGrading.cpp" />
+		<Unit filename="PassFailGrading.h" />
+		<Unit filename="Project.cpp" />
+		<Unit filename="Project.h" />
+		<Unit filename="README.md" />
+		<Unit filename="Student.cpp" />
+		<Unit filename="Student.h" />
+		<Unit filename="User.cpp" />
+		<Unit filename="User.h" />
+		<Unit filename="ders-kayit-sistemi.cbp" />
+		<Unit filename="main.cpp" />
+		<Extensions />
+	</Project>
+</CodeBlocks_project_file>
