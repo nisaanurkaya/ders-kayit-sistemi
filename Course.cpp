@@ -54,6 +54,15 @@ void Course::addAssessment(Assessment* a) {
 
     assessments.push_back(a);
 }
+bool Course::hasStudent(int studentID) const {
+    for (const Enrollment& e : enrollments) {
+        if (e.getStudent() != nullptr && e.getStudent()->getID() == studentID) {
+            return true;
+        }
+    }
+    return false;
+}
+
 
 // notlandirma politikasi degistirme
 void Course::setPolicy(GradingPolicy* p) {

@@ -1,13 +1,14 @@
 /*
- * Yazar: Zehra Sodaci
- * Tarih: 24.12.2026
- * Aciklama: Department sinifi metotlari.
+- Yazar: Zehra Sodaci
+- Tarih: 24.12.2026
+- Aciklama: Department sinifi metotlari.
  */
 #include "Department.h"
 #include "User.h"
 #include "Student.h"
-// #include "Course.h" // Course sinifi birlesince acilacak
+#include "Course.h"
 #include <iostream>
+#include <stdexcept>
 using namespace std;
 
 Department::Department(const string& name) : name(name) {}
@@ -32,6 +33,20 @@ void Department::addCourse(Course* c) {
     }
 }
 
+void Department::printCourses() const {
+    if (courses.empty()) {
+        cout << "Bolumde kayitli ders bulunmamaktadir." << endl;
+        return;
+    }
+
+    cout << "\n=== " << name << " Dersleri ===" << endl;
+    for (const Course* c : courses) {
+        if (c != nullptr) {
+            c->printProperties();
+        }
+    }
+}
+
 User* Department::login(const string& user, const string& pass) const {
     for (User* u : users) {
         if (u != nullptr && u->checkAccount(user, pass)) {
@@ -43,21 +58,22 @@ User* Department::login(const string& user, const string& pass) const {
 }
 
 Course* Department::findCourse(int courseID) const {
-    /*
     for (Course* c : courses) {
         if (c != nullptr && c->getID() == courseID) {
             return c;
         }
     }
-    */
     cout << "Ders bulunamadi: " << courseID << endl;
     return nullptr;
 }
 
 int Department::totalCredits(int studentID) const {
     int toplam = 0;
-    // Course birlesince ogrencinin kayitli oldugu derslerin kredisi toplanacak
-    (void)studentID;
+    for (const Course* c : courses) {
+        if (c != nullptr && c->hasStudent(studentID)) {
+            toplam += c->getCredits();
+        }
+    }
     return toplam;
 }
 
@@ -71,13 +87,16 @@ bool Department::enroll(Student* s, int courseID) {
         return false;
     }
 
-    // Course birlesince kapasite, mukerrer kayit, durum (Open) ve maxCredits kontrolu yapilacak
-    /*
     if (totalCredits(s->getID()) + c->getCredits() > s->getMaxCredits()) {
         cout << "Kredi siniri asildi." << endl;
         return false;
     }
-    return c->enroll(s);
-    */
-    return false;
+
+    try {
+        c->enroll(s);
+        return true;
+    } catch (const exception& e) {
+        cout << "Kayit basarisiz: " << e.what() << endl;
+        return false;
+    }
 }

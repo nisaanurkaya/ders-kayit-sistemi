@@ -5,7 +5,9 @@
  */
 #include "Student.h"
 #include "Department.h"
+#include "Course.h"
 #include <iostream>
+#include <stdexcept>
 using namespace std;
 
 Student::Student(int userID, const string& name,
@@ -40,12 +42,43 @@ void Student::showMenu(Department& dept) {
         cout << "Seciminiz: ";
         cin >> secim;
 
-        if (secim == 2) {
-            int courseID;
+        if (cin.fail()) {
+            cin.clear();
+            cin.ignore(10000, '\n');
+            cout << "Gecersiz giris.\n";
+            continue;
+        }
+
+        if (secim == 1) {
+            for (Course* c : dept.getCourses()) {
+                if (c != nullptr) {
+                    c->printProperties();
+                }
+            }
+        } else if (secim == 2) {
+            int courseID = 0;
             cout << "Ders ID: ";
             cin >> courseID;
-            // dept.enroll(this, courseID); // Course birlesince acilacak
+            dept.enroll(this, courseID);
+        } else if (secim == 3) {
+            int courseID = 0;
+            cout << "Ders ID: ";
+            cin >> courseID;
+            Course* c = dept.findCourse(courseID);
+            if (c != nullptr) {
+                try {
+                    c->drop(userID);
+                    cout << "Ders birakildi.\n";
+                } catch (const exception& e) {
+                    cout << "Islem basarisiz: " << e.what() << endl;
+                }
+            }
+        } else if (secim == 4) {
+            for (Course* c : dept.getCourses()) {
+                if (c != nullptr) {
+                    c->printGradeList();
+                }
+            }
         }
-        // Diger secenekler Course sinifi eklendikten sonra baglanacak
     } while (secim != 5);
 }
