@@ -17,7 +17,20 @@
 #include <vector>
 using namespace std;
 
+void test_nisanur();
+void test_nezahat();
+void test_esila();
+void test_zehra();
+
 int main() {
+
+//Herkesin test dosyası var
+    //test_nisanur();
+    //test_nezahat();
+    //test_esila();
+    //test_zehra();
+
+
     Department dept("Bilgisayar Muhendisligi");
 
     // En az 2 ogretim elemani

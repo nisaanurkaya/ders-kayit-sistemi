@@ -47,13 +47,14 @@ void Department::printCourses() const {
     }
 }
 
+// Kullanici adi ve sifre eslesen kullaniciyi dondurur
+// bulunamazsa nullptr
 User* Department::login(const string& user, const string& pass) const {
     for (User* u : users) {
         if (u != nullptr && u->checkAccount(user, pass)) {
             return u;
         }
     }
-    cout << "Kullanici adi veya sifre hatali." << endl;
     return nullptr;
 }
 
@@ -77,6 +78,7 @@ int Department::totalCredits(int studentID) const {
     return toplam;
 }
 
+// Kredi siniri ve ders kurallarina gore ogrenciyi derse kaydeder
 bool Department::enroll(Student* s, int courseID) {
     if (s == nullptr) {
         return false;
@@ -87,6 +89,7 @@ bool Department::enroll(Student* s, int courseID) {
         return false;
     }
 
+    // Mevcut krediye yeni ders eklendiginde maksimum krediyi asmasini engeller.
     if (totalCredits(s->getID()) + c->getCredits() > s->getMaxCredits()) {
         cout << "Kredi siniri asildi." << endl;
         return false;

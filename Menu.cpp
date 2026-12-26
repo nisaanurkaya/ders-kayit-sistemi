@@ -1,78 +1,84 @@
 /*
- * Yazar: Zehra Sodaci
- * Tarih: 24.12.2026
- * Aciklama: Ana menu metotlari ve giris/listeleme akisi.
+- Yazar: Zehra Sodaci
+- Tarih: 25.12.2026
+- Aciklama: Menu sinifi metotlari.
  */
 #include "Menu.h"
+#include "Course.h"
 #include "Department.h"
 #include "User.h"
-
-#include <exception>
 #include <iostream>
 #include <limits>
-
+#include <string>
+#include <vector>
 using namespace std;
 
-Menu::Menu(const string& title) : title(title) {}
+Menu::Menu(const string& title)
+    : title(title) {}
 
+    // Hatali giriste cin'i temizler
+    //sonraki getline icin satir sonunu '\n' yapar
 int Menu::readInt(const string& prompt) {
-    int value = 0;
-    while (true) {
-        cout << prompt;
-        if (cin >> value) {
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            return value;
-        }
+    int value = -1;
+    cout << prompt;
+    if (!(cin >> value)) {
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << "Gecersiz giris. Lutfen bir sayi giriniz.\n";
+        return -1;
     }
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    return value;
 }
 
 void Menu::run(Department& dept) {
-    int secim = 0;
-
-    do {
+    while (true) {
         cout << "\n=== " << title << " ===\n";
-        cout << "1. Giris yap\n";
-        cout << "2. Dersleri listele\n";
-        cout << "3. Cikis\n";
+        cout << "1. Giris Yap\n";
+        cout << "2. Dersleri Listele\n";
+        cout << "0. Cikis\n";
 
-        secim = readInt("Seciminiz: ");
+        int secim = readInt("Seciminiz: ");
 
-        switch (secim) {
-            case 1: {
-                string kullaniciAdi, sifre;
-                cout << "Kullanici adini giriniz: ";
-                getline(cin, kullaniciAdi);
-                cout << "Sifreyi giriniz: ";
-                getline(cin, sifre);
-
-                try {
-                    User* aktifKullanici = dept.login(kullaniciAdi, sifre);
-                    if (aktifKullanici != nullptr) {
-                        aktifKullanici->printProperties();
-                        aktifKullanici->showMenu(dept);
-                        cout << "Oturum kapatildi.\n";
-                    } else {
-                        cout << "Kullanici adi veya sifre hatali.\n";
-                    }
-                } catch (const exception& ex) {
-                    cout << "Giris hatasi: " << ex.what() << "\n";
-                }
-                break;
-            }
-            case 2: {
-                // Department sinifina printCourses() veya getCourses() eklendiginde buradan cagrilir.
-                dept.printCourses();
-                break;
-            }
-            case 3:
-                cout << "Cikis yapiliyor.\n";
-                break;
-            default:
-                cout << "Gecersiz secim.\n";
-                break;
+        if (secim == 0) {
+            cout << "Programdan cikiliyor.\n";
+            break;
         }
-    } while (secim != 3);
+
+        if (secim == 1) {
+            string username;
+            string password;
+
+            // Bosluklu girisleri de alabilmek icin cin yerine getline kullandik
+            cout << "Kullanici adi: ";
+            getline(cin, username);
+            cout << "Sifre: ";
+            getline(cin, password);
+
+            User* aktifKullanici = dept.login(username, password);
+            if (aktifKullanici == nullptr) {
+                cout << "Hatali kullanici adi veya sifre.\n";
+                continue;
+            }
+
+            cout << "\nHos geldiniz, " << aktifKullanici->getName()
+                 << " (" << aktifKullanici->getRole() << ")\n";
+            // Polimorfizm ile kullanicinin rolune uygun menu acilir
+            aktifKullanici->showMenu(dept);
+        } else if (secim == 2) {
+            const vector<Course*>& dersler = dept.getCourses();
+            if (dersler.empty()) {
+                cout << "Tanimli ders bulunamadi.\n";
+            } else {
+                cout << "\n--- Tum Dersler ---\n";
+                for (Course* c : dersler) {
+                    if (c != nullptr) {
+                        c->printProperties();
+                        cout << "-----------------\n";
+                    }
+                }
+            }
+        } else {
+            cout << "Gecersiz secim.\n";
+        }
+    }
 }
