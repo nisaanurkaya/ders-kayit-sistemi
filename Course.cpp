@@ -8,6 +8,7 @@
 #include "Assessment.h"
 #include "GradingPolicy.h"
 
+#include <cmath>
 #include <iostream>
 #include <iomanip>
 #include <stdexcept>
@@ -18,6 +19,7 @@ Course::Course(int courseID, std::string name, int credits, int capacity, Instru
       status(CourseStatus::Open), instructor(instructor), policy(nullptr) {
 }
 
+// destructor (pointer sahiplikleri disarida oldugu icin sadece vektorler temizlenir)
 Course::~Course() {
     assessments.clear();
     enrollments.clear();
@@ -41,10 +43,12 @@ CourseStatus Course::getStatus() const {
     return status;
 }
 
+// dersi veren ogretim elemanini dondurme
 Instructor* Course::getInstructor() const {
     return instructor;
 }
 
+// dersin belirtilen ogretim elemanina ait olup olmadigini kontrol etme
 bool Course::isTaughtBy(const Instructor* inst) const {
     return instructor != nullptr && inst != nullptr && instructor->getID() == inst->getID();
 }
@@ -63,13 +67,14 @@ void Course::addAssessment(Assessment* a) {
         toplam = toplam + assessments[i]->getWeight();
     }
 
-    if (toplam + a->getWeight() > 100.0) {
+    if (toplam + a->getWeight() > 100.0 + 1e-6) {
         throw std::runtime_error("Toplam agirlik 100'u gecemez.");
     }
 
     assessments.push_back(a);
 }
 
+// belirtilen ogrencinin derse kayitli olup olmadigini kontrol etme
 bool Course::hasStudent(int studentID) const {
     for (const Enrollment& e : enrollments) {
         if (e.getStudent() != nullptr && e.getStudent()->getID() == studentID) {
@@ -140,7 +145,7 @@ void Course::startGrading() {
         toplam = toplam + assessments[i]->getWeight();
     }
 
-    if (toplam != 100.0) {
+    if (std::fabs(toplam - 100.0) > 1e-6) {
         throw std::runtime_error("Agirliklarin toplami tam 100 olmali.");
     }
     if (policy == nullptr) {
@@ -184,14 +189,11 @@ void Course::finalizeGrades() {
     for (std::size_t i = 0; i < enrollments.size(); i++) {
         double ort = enrollments[i].calculateAverage(assessments);
 
-        // barajdan kalan var mi kontrolu
+        // barajdan kalan var mi kontrolu (girilmemis not 0 sayilir)
         bool gecti = true;
-        std::vector<double> notlar = enrollments[i].getScores();
+        const std::vector<double>& notlar = enrollments[i].getScores();
         for (std::size_t j = 0; j < assessments.size(); j++) {
-            double notDegeri = 0.0;
-            if (j < notlar.size()) {
-                notDegeri = notlar[j];
-            }
+            double notDegeri = (j < notlar.size()) ? notlar[j] : 0.0;
 
             if (assessments[j]->isPassing(notDegeri) == false) {
                 gecti = false;
@@ -256,6 +258,7 @@ void Course::printProperties() const {
     std::cout << "Durum: " << durum << std::endl;
 }
 
+// tek bir ogrencinin bu dersteki notlarini, ortalamasini ve harf notunu yazdirma
 bool Course::printStudentGrades(int studentID) const {
     for (std::size_t i = 0; i < enrollments.size(); ++i) {
         Student* ogr = enrollments[i].getStudent();
@@ -277,10 +280,12 @@ bool Course::printStudentGrades(int studentID) const {
     return false;
 }
 
+// dersteki toplam degerlendirme sayisini dondurme
 std::size_t Course::getAssessmentCount() const {
     return assessments.size();
 }
 
+// verilen indisteki degerlendirmenin adini dondurme
 std::string Course::getAssessmentName(std::size_t index) const {
     if (index >= assessments.size() || assessments[index] == nullptr) {
         return "";
