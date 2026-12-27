@@ -23,7 +23,8 @@ namespace {
 
     void ekranTemizleVeBekle() {
         cout << "\nDevam etmek icin Enter'a basin...";
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        //cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        //menude hata cikariyordu iki defa enter bastiriyor o yuzden yoruma aldim
         cin.get();
         ekraniTemizle();
     }
@@ -131,7 +132,7 @@ void Student::showMenu(Department& dept) {
                     cout << "Islem basarisiz: " << e.what() << endl;
                 }
             } else {
-                cout << "Ders bulunamadi.\n";
+                //cout << "Ders bulunamadi.\n";
             }
             ekranTemizleVeBekle();
         } else if (secim == 4) {

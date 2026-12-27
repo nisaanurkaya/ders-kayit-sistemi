@@ -24,7 +24,7 @@ void test_zehra();
 
 int main() {
 
-//Herkesin test dosyası var
+//Herkesin test dosyasi var
     //test_nisanur();
     //test_nezahat();
     //test_esila();

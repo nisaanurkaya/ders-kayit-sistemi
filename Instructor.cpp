@@ -132,11 +132,21 @@ void Instructor::showMenu(Department& dept) {
             }
             Course* c = dept.findCourse(courseID);
             if (c == nullptr) {
-                cout << "Ders bulunamadi.\n";
+                //cout << "Ders bulunamadi.\n";
                 continue;
             }
             if (!c->isTaughtBy(this)) {
                 cout << "Bu derse degerlendirme ekleme yetkiniz yok.\n";
+                continue;
+            }
+
+            double mevcutAgirlik = c->getTotalWeight();
+            double kalanKota = 100.0 - mevcutAgirlik;
+            cout << "Mevcut toplam agirlik: " << mevcutAgirlik
+                 << " | En fazla ekleyebileceginiz agirlik: " << kalanKota << endl;
+            if (kalanKota <= 1e-6) {
+                cout << "Bu dersin agirlik kotasi (100) dolu, yeni degerlendirme eklenemez.\n";
+                ekranTemizleVeBekle();
                 continue;
             }
 
@@ -198,7 +208,7 @@ void Instructor::showMenu(Department& dept) {
             }
             Course* c = dept.findCourse(courseID);
             if (c == nullptr) {
-                cout << "Ders bulunamadi.\n";
+                //cout << "Ders bulunamadi.\n";
                 continue;
             }
             if (!c->isTaughtBy(this)) {
@@ -238,7 +248,7 @@ void Instructor::showMenu(Department& dept) {
             }
             Course* c = dept.findCourse(courseID);
             if (c == nullptr) {
-                cout << "Ders bulunamadi.\n";
+                //cout << "Ders bulunamadi.\n";
                 continue;
             }
             if (!c->isTaughtBy(this)) {
@@ -260,7 +270,7 @@ void Instructor::showMenu(Department& dept) {
             }
             Course* c = dept.findCourse(courseID);
             if (c == nullptr) {
-                cout << "Ders bulunamadi.\n";
+                //cout << "Ders bulunamadi.\n";
                 continue;
             }
             if (!c->isTaughtBy(this)) {
@@ -311,7 +321,7 @@ void Instructor::showMenu(Department& dept) {
             }
             Course* c = dept.findCourse(courseID);
             if (c == nullptr) {
-                cout << "Ders bulunamadi.\n";
+                //cout << "Ders bulunamadi.\n";
                 continue;
             }
             if (!c->isTaughtBy(this)) {
@@ -332,7 +342,7 @@ void Instructor::showMenu(Department& dept) {
             }
             Course* c = dept.findCourse(courseID);
             if (c == nullptr) {
-                cout << "Ders bulunamadi.\n";
+                //cout << "Ders bulunamadi.\n";
                 continue;
             }
             if (!c->isTaughtBy(this)) {
