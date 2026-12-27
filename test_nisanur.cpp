@@ -7,7 +7,7 @@
 #include "Homework.h"
 #include "Project.h"
 
-int main() {
+void test_nisanur() {
     Exam final("Final", 50, 40);
     Homework odev("Odev", 20, 10);
     Project proje("Proje", 30, 10);
@@ -34,5 +34,4 @@ int main() {
         std::cout << "Odev hatasi: " << e.what() << "\n";
     }
 
-    return 0;
 }
