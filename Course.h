@@ -63,6 +63,7 @@ class Course {
         bool printStudentGrades(int studentID) const;
         std::size_t getAssessmentCount() const;
         std::string getAssessmentName(std::size_t index) const;
+        double getTotalWeight() const;
 };
 
 #endif // COURSE_H

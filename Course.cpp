@@ -292,3 +292,14 @@ std::string Course::getAssessmentName(std::size_t index) const {
     }
     return assessments[index]->getName();
 }
+
+// kalan agirligi gormek icin
+double Course::getTotalWeight() const {
+    double toplam = 0.0;
+    for (std::size_t i = 0; i < assessments.size(); i++) {
+        if (assessments[i] != nullptr) {
+            toplam += assessments[i]->getWeight();
+        }
+    }
+    return toplam;
+}
