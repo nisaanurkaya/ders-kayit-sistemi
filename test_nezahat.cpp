@@ -29,7 +29,7 @@ void check(bool condition, const std::string& testName) {
 }
 }
 
-int main() {
+void main() {
     LetterGrading letterPolicy;
     PassFailGrading passFailPolicy;
 
