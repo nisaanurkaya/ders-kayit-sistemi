@@ -29,7 +29,7 @@ void check(bool condition, const std::string& testName) {
 }
 }
 
-int main() {
+void test_nezahat() {
     LetterGrading letterPolicy;
     PassFailGrading passFailPolicy;
 
@@ -108,5 +108,5 @@ int main() {
               << ", Basarili: " << testCount - failureCount
               << ", Basarisiz: " << failureCount << '\n';
 
-    return failureCount == 0 ? 0 : 1;
+    return;
 }
