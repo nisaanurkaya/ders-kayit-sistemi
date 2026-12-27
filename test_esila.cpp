@@ -8,13 +8,12 @@
 #include "Exam.h"
 #include "Homework.h"
 #include "LetterGrading.h"
-#include "PassFailGrading.h"
 
 #include <cassert>
 #include <iostream>
 #include <stdexcept>
 
-int main() {
+void test_esila() {
     // ornek kullanicilar ve politika
     Instructor hoca(201, "Ahmet Yilmaz", "ayilmaz", "1234", "Dr.");
     Student ogr1(1001, "Ali Kaya", "akaya", "12345", 30);
@@ -118,5 +117,4 @@ int main() {
     ders.printStudentGrades(1001);
 
     std::cout << "\nCourse testleri gecti." << std::endl;
-    return 0;
 }
