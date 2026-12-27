@@ -1,7 +1,7 @@
 /*
- * Yazar: Zehra Sodaci
- * Tarih: 24.12.2026
- * Aciklama: User temel sinifi.
+- Yazar: Zehra Sodaci
+- Tarih: 24.12.2026
+- Aciklama: User temel sinifi.
  */
 #ifndef USER_H
 #define USER_H
@@ -16,7 +16,7 @@ protected:
     int userID;
     string name;
     string username;
-    string password;
+    string passwordHash;
 
 public:
     User(int userID, const string& name,
